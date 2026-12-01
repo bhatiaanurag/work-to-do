@@ -1,0 +1,6 @@
+{
+  "name": "Pane — a team workspace made of glass",
+  "description": "Pane is a project workspace for small teams: a home of live widgets, a drag-and-drop task board, a calendar, projects with milestones, insights, a team directory and settings — in liquid glass, light and dark.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

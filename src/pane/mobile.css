@@ -1,0 +1,955 @@
+/* Responsive & Mobile Realignment Layer for Pane */
+
+/* Shared desktop defaults for extracted responsive classes */
+.tk-bar__search {
+  min-width: 220px;
+  flex: 0 0 auto;
+}
+
+.tk-bar__input {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.set-select {
+  width: 132px;
+  min-height: 38px;
+  padding: 6px 32px 6px 12px;
+}
+
+.tp__person {
+  gap: 16px;
+  padding-right: 40px;
+}
+
+.tp__person-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.cal-card {
+  padding: 14px;
+}
+
+.cal-mo__dots,
+.cal-mo__agenda {
+  display: none;
+}
+
+.cal-mo__more {
+  font-size: 11px;
+  padding-left: 4px;
+}
+
+/* Overflow-safe grids across all viewport widths */
+.proj-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.team-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr));
+}
+
+.pcard__lead > div,
+.set-row > div:first-child,
+.set-row .row,
+.set-row .row > div,
+.focus-box__clock > div:first-child {
+  min-width: 0;
+}
+
+.set-row > div:first-child,
+.set-row .row {
+  flex: 1;
+}
+
+/* ================= MOBILE VIEWPORTS (<= 760px) ================= */
+@media (width <= 760px) {
+  body {
+    overflow-x: clip;
+  }
+
+  /* Top Floating Toolbar */
+  .toolbar {
+    top: calc(8px + env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    gap: 8px;
+  }
+
+  .toolbar__title {
+    height: 48px;
+    padding: 0 16px;
+    font-size: 16px;
+    max-width: calc(100vw - 208px);
+    min-width: 0;
+  }
+
+  .toolbar__tools {
+    height: 48px;
+    padding: 4px;
+    gap: 2px;
+    flex: none;
+  }
+
+  .toolbar__tools .tbtn {
+    width: 40px;
+    height: 40px;
+    position: relative;
+  }
+
+  .toolbar__tools .tbtn::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+  }
+
+  .toolbar__tools .tbtn .ico {
+    width: 20px;
+    height: 20px;
+  }
+
+  .toolbar__tools .tbtn--me img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .toolbar__tools .badge-dot {
+    top: 7px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+  }
+
+  /* Main Viewport Content Padding */
+  .main {
+    padding:
+      calc(70px + env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      calc(96px + env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+  }
+
+  /* Bottom Floating Liquid-Glass Tabbar */
+  .tabbar {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .tabbar__bar {
+    height: 58px;
+    padding: 4px;
+  }
+
+  .tabbar__search {
+    width: 58px;
+    height: 58px;
+  }
+
+  .tabbar__search .ico {
+    width: 21px;
+    height: 21px;
+  }
+
+  .tab {
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0 2px;
+    min-width: 0;
+  }
+
+  .tab .ico {
+    width: 21px;
+    height: 21px;
+  }
+
+  .tab span {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Page Header, Stats & Action Controls */
+  .head {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .head__lead {
+    gap: 10px;
+  }
+
+  .head__title {
+    font-size: clamp(26px, 6.8vw, 34px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .head__sub {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .head__stats {
+    gap: 8px;
+  }
+
+  .head__stats .stat {
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 16px;
+    align-content: space-between;
+    gap: 4px;
+  }
+
+  .head__stats .stat__label {
+    font-size: 11.5px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .head__stats .stat__value {
+    font-size: 20px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .head__stats .stat__value small {
+    font-size: 12.5px;
+  }
+
+  .head__stats .stat__value .delta {
+    font-size: 11.5px;
+    margin-left: 5px;
+  }
+
+  .head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .head__actions > .btn {
+    flex: 1 1 130px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 14.5px;
+  }
+
+  .head__actions > .seg {
+    flex: 0 0 auto;
+  }
+
+  .head__actions > .seg--sm {
+    width: 100%;
+    flex: 1 1 100%;
+    display: flex;
+  }
+
+  .head__actions > .seg--sm .seg__btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
+
+  /* Calendar Header Navigation Bar */
+  .head__actions > .cal-nav {
+    width: 100%;
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cal-nav .cal-range {
+    min-width: 0;
+    margin-left: auto;
+    text-align: right;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cal-nav .ibtn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .cal-nav .btn--sm {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  /* Cards & Expanded Focus Mode */
+  .card {
+    border-radius: 24px;
+    padding: 16px;
+  }
+
+  .card__head {
+    gap: 8px 10px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+
+  .card__title {
+    font-size: 16.5px;
+  }
+
+  .card__sub {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .card.is-focus {
+    inset: calc(64px + env(safe-area-inset-top)) 10px calc(80px + env(safe-area-inset-bottom));
+    border-radius: 24px;
+  }
+
+  /* ================= HOME VIEW ================= */
+  .rings-wrap {
+    gap: 16px;
+  }
+
+  .rings-svg {
+    width: 118px;
+    height: 118px;
+  }
+
+  .rings-legend {
+    gap: 10px;
+  }
+
+  .rings-row {
+    gap: 8px;
+  }
+
+  .rings-row__lead {
+    font-size: 13px;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .rings-val {
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  .focus-box {
+    gap: 12px;
+  }
+
+  .focus-box__clock {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+
+  .focus-box__clock > div:first-child {
+    flex: 1 1 150px;
+    min-width: 0;
+  }
+
+  .focus-box__clock p.muted {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-bottom: 4px;
+  }
+
+  .focus-box__digits {
+    font-size: 36px;
+  }
+
+  .focus-box__clock .row {
+    gap: 8px;
+    flex: none;
+  }
+
+  .focus-box__presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .focus-box__presets .chip {
+    justify-content: center;
+    height: 38px;
+    width: 100%;
+  }
+
+  .next-hero {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .next-hero__title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .next__rest li button {
+    gap: 10px;
+    padding: 8px 6px;
+  }
+
+  .next__time {
+    min-width: 64px;
+    font-size: 12px;
+  }
+
+  /* ================= TASK ROWS (Home, Tasks List, Project Detail) ================= */
+  .trow {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 2px;
+  }
+
+  .trow > .check {
+    margin-top: 1px;
+  }
+
+  .trow__main {
+    gap: 5px;
+  }
+
+  .trow__title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.35;
+    font-size: 14.5px;
+  }
+
+  .trow__meta {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+
+  /* 4-column task rows (with assignee avatar): keep title wide, place priority & avatar cleanly below */
+  .trow:has(.av, .av-wrap) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .trow:has(.av, .av-wrap) > .trow__main {
+    flex: 1 1 calc(100% - 42px);
+  }
+
+  .trow:has(.av, .av-wrap) > .prio {
+    margin-left: 36px;
+    align-self: center;
+  }
+
+  .trow:has(.av, .av-wrap) > .av,
+  .trow:has(.av, .av-wrap) > .av-wrap {
+    margin-left: auto;
+    align-self: center;
+  }
+
+  /* ================= FILTER BARS & KANBAN BOARD ================= */
+  .tk-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .tk-bar__search {
+    width: 100%;
+    min-width: 0;
+    order: -1;
+  }
+
+  .tk-bar__input {
+    min-height: 44px;
+    padding: 9px 16px;
+  }
+
+  .tk-bar__chips {
+    margin-inline: -14px;
+    padding: 2px 14px;
+    gap: 8px;
+  }
+
+  .tfilter-wrap {
+    margin-bottom: 12px;
+  }
+
+  .tfilter-wrap .tk-bar__chips {
+    width: calc(100% + 28px);
+  }
+
+  .chip {
+    height: 36px;
+    padding: 0 13px;
+    flex: none;
+  }
+
+  .tk-board {
+    grid-template-columns: repeat(4, min(84vw, 310px));
+    gap: 12px;
+    margin-inline: -14px;
+    padding: 0 14px 10px;
+    scroll-padding-inline: 14px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .tk-col {
+    scroll-snap-align: start;
+    border-radius: 24px;
+    padding: 12px;
+    min-height: 200px;
+  }
+
+  .tk-card {
+    padding: 12px 13px;
+    border-radius: 16px;
+    gap: 9px;
+  }
+
+  /* ================= CALENDAR VIEW ================= */
+  .cal-card {
+    padding: 10px;
+    border-radius: 22px;
+  }
+
+  .cal-wk {
+    min-width: 820px;
+    grid-template-columns: 48px repeat(7, minmax(110px, 1fr));
+  }
+
+  .cal-wk__corner {
+    position: sticky;
+    left: 0;
+    z-index: 6;
+    background: var(--glass-solid);
+    border-bottom: 1px solid var(--sep);
+    border-right: 1px solid var(--sep);
+  }
+
+  .cal-wk__times {
+    position: sticky;
+    left: 0;
+    z-index: 6;
+    background: var(--glass-solid);
+  }
+
+  .cal-wk__times span {
+    right: 5px;
+    font-size: 10.5px;
+  }
+
+  .cal-wk__head {
+    padding: 8px 4px 10px;
+  }
+
+  .cal-wk__num {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  /* Mobile Compact Month Grid + Selected Day Agenda */
+  .cal-card--mo {
+    padding: 12px;
+  }
+
+  .cal-mo {
+    border-radius: 14px;
+  }
+
+  .cal-mo__dow {
+    padding: 7px 2px;
+    font-size: 11px;
+  }
+
+  .cal-mo__cell {
+    min-height: 54px;
+    padding: 6px 2px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    cursor: pointer;
+    transition: background 0.15s var(--ease);
+  }
+
+  .cal-mo__cell.is-selected {
+    background: var(--accent-soft);
+  }
+
+  .cal-mo__cell.is-selected:not(.is-today) .cal-mo__date {
+    box-shadow: inset 0 0 0 1.5px var(--accent-ink);
+    color: var(--accent-ink);
+  }
+
+  .cal-mo__date {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .cal-mo__pill,
+  .cal-mo__more {
+    display: none;
+  }
+
+  .cal-mo__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+
+  .cal-mo__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-ink);
+  }
+
+  .cal-mo__dot--meeting { background: var(--blue); }
+  .cal-mo__dot--review { background: var(--purple); }
+  .cal-mo__dot--deadline { background: var(--danger); }
+  .cal-mo__dot--focus { background: var(--indigo); }
+  .cal-mo__dot--social { background: var(--orange); }
+
+  .cal-mo__agenda {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--sep);
+  }
+
+  .cal-mo__agenda-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cal-mo__agenda-head h3 {
+    font: 650 15.5px/1.2 var(--font-display);
+  }
+
+  .cal-mo__empty {
+    font-size: 13.5px;
+    padding: 6px 0;
+  }
+
+  /* ================= PROJECTS, INSIGHTS & TEAM ================= */
+  .proj-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pcard__title {
+    font-size: 17px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pcard__status {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .picon--lg {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+  }
+
+  .picon--lg .ico {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tp-sub label {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tp-sub label small.muted {
+    flex: none;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .donut-wrap {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .donut {
+    width: 144px;
+  }
+
+  .donut-legend {
+    min-width: 150px;
+  }
+
+  .thru-tbl {
+    font-size: 13.5px;
+  }
+
+  .thru-tbl th,
+  .thru-tbl td {
+    padding: 10px 10px;
+    white-space: nowrap;
+  }
+
+  .mcard__meta {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  /* ================= SETTINGS VIEW ================= */
+  .set-row {
+    gap: 12px;
+    padding: 12px 2px;
+  }
+
+  .set-row:has(.seg, select, .btn) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .set-row:has(.seg) .seg {
+    width: 100%;
+    display: flex;
+  }
+
+  .set-row:has(.seg) .seg__btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .set-row .set-select {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .set-row:has(.btn) .btn {
+    align-self: flex-start;
+    min-height: 42px;
+  }
+
+  .sw-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sw {
+    justify-content: flex-start;
+    padding: 0 10px;
+    height: 42px;
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .wp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  [data-profile-form] .btn {
+    width: 100%;
+    height: 44px;
+  }
+
+  /* ================= OVERLAYS (Drawers, Modals, Popovers, Finder, Island) ================= */
+  .modal,
+  .drawer {
+    max-height: 88dvh;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .drawer__inner {
+    padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .drawer__close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .mform {
+    padding: 12px 16px calc(22px + env(safe-area-inset-bottom));
+  }
+
+  .mform__head {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .tp__person {
+    gap: 12px;
+    padding-right: 44px;
+  }
+
+  .drawer .av--xl {
+    width: 64px;
+    height: 64px;
+  }
+
+  .drawer .av--xl.av--ini {
+    font-size: 24px;
+  }
+
+  .drawer .av-wrap--xl .presence {
+    width: 15px;
+    height: 15px;
+    bottom: 2px;
+    right: 2px;
+  }
+
+  .tp__seg .seg__btn {
+    font-size: 13px;
+    padding: 0 4px;
+  }
+
+  .tp__foot {
+    gap: 8px;
+  }
+
+  .tp__foot .btn {
+    flex: 1 1 auto;
+  }
+
+  .tp__foot .tp__del {
+    margin-left: 0;
+  }
+
+  .tp__add .input {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .finder {
+    width: min(680px, calc(100vw - 24px));
+    top: calc(10px + env(safe-area-inset-top));
+  }
+
+  .finder__bar {
+    height: 52px;
+    padding: 0 14px 0 16px;
+    gap: 10px;
+  }
+
+  .finder__bar input {
+    font-size: 17px;
+  }
+
+  .finder__list {
+    max-height: 62dvh;
+    border-radius: 22px;
+  }
+
+  .pop {
+    max-width: calc(100vw - 24px);
+    max-height: min(65dvh, 460px);
+    border-radius: 22px;
+  }
+
+  .island {
+    width: min(440px, calc(100vw - 20px));
+  }
+
+  .island__full {
+    padding: 16px 18px 14px;
+  }
+
+  .island__big {
+    font-size: 34px;
+  }
+}
+
+/* ================= COMPACT PHONES (<= 380px) ================= */
+@media (width <= 380px) {
+  .toolbar__title {
+    max-width: calc(100vw - 166px);
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  .tabbar__bar {
+    height: 54px;
+  }
+
+  .tabbar__search {
+    width: 54px;
+    height: 54px;
+  }
+
+  .tab .ico {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tab span {
+    font-size: 10px;
+  }
+
+  .head__stats .stat {
+    padding: 9px 10px;
+  }
+
+  .head__stats .stat__value {
+    font-size: 18.5px;
+  }
+
+  .rings-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .rings-svg {
+    margin: 0 auto;
+    width: 124px;
+    height: 124px;
+  }
+
+  .sw-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .island__big {
+    font-size: 30px;
+  }
+
+  .island__btn {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+
+  .island__btn--round {
+    width: 40px;
+  }
+}
