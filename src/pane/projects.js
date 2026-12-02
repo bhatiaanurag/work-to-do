@@ -109,7 +109,7 @@ function renderIndex() {
           </div>
         </article>`;
       }).join('')}
-    </div>` : `<section class="card glass">${emptyState('No projects in this stage', 'Try another filter or start a new project.', 'folder')}</section>`}
+    </div>` : `<section class="card glass">${emptyState(Q.projects.length ? 'No projects in this stage' : 'No projects yet', Q.projects.length ? 'Try another filter or start a new project.' : 'Click “New project” above to create your first project.', 'folder')}</section>`}
   `;
 }
 

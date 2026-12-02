@@ -191,6 +191,9 @@ function renderFocusWidget() {
 
 function renderActiveProjectsBody() {
   const active = Q.projects.filter((p) => p.status !== 'done').slice(0, 4);
+  if (!active.length) {
+    return emptyState('No projects yet', 'Create your first project to track progress and milestones.', 'folder');
+  }
   return `<div class="pmini-list">${active.map((p) => {
     const pct = Math.round(projCompletion(p.id) * 100);
     return `<a href="#/projects/${p.id}" class="pmini hue--${p.hue}">
@@ -206,6 +209,9 @@ function renderActiveProjectsBody() {
 
 function renderActivityBody() {
   const items = Q.activity.slice(0, 6);
+  if (!items.length) {
+    return emptyState('No activity yet', 'Updates will appear here as you add projects and tasks.', 'sparkle');
+  }
   return `<ul class="feed">${items.map((a) => {
     const whoName = getMember(a.who)?.name?.split(' ')[0] || 'Team';
     return `<li class="feed__item">

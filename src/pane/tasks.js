@@ -128,6 +128,17 @@ function renderChips() {
 
 function renderContent(animate = false) {
   if (!root) return;
+  const all = visibleTasks();
+  const openEl = root.querySelector('[data-stat="open"] .stat__value b');
+  const doingEl = root.querySelector('[data-stat="doing"] .stat__value b');
+  const lateEl = root.querySelector('[data-stat="late"] .stat__value b');
+  const openCount = all.filter((t) => t.status !== 'done').length;
+  const doingCount = all.filter((t) => t.status === 'doing').length;
+  const lateCount = overdueTasks().length;
+  if (openEl) { openEl.textContent = String(openCount); openEl.dataset.count = String(openCount); }
+  if (doingEl) { doingEl.textContent = String(doingCount); doingEl.dataset.count = String(doingCount); }
+  if (lateEl) { lateEl.textContent = String(lateCount); lateEl.dataset.count = String(lateCount); }
+
   const contentEl = root.querySelector('[data-tk-content]');
   const chipsEl = root.querySelector('[data-tk-chips]');
   if (chipsEl) chipsEl.innerHTML = renderChips();
