@@ -277,6 +277,8 @@
 .next__bar--deadline { background: var(--danger); }
 .next__bar--focus { background: var(--indigo); }
 .next__bar--social { background: var(--orange); }
+.next__bar--holiday { background: var(--green); }
+.ep__kind--holiday { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
 .next__time {
   font-size: 12.5px;
   color: var(--text-2);
@@ -566,6 +568,22 @@
 .cal-ev--deadline { --ev-c: var(--danger); }
 .cal-ev--focus { --ev-c: var(--indigo); }
 .cal-ev--social { --ev-c: var(--orange); }
+.cal-ev--holiday { --ev-c: var(--green); }
+.cal-wk__hol {
+  margin-top: 6px;
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  background: color-mix(in srgb, var(--green) 22%, var(--fill));
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .cal-ev b {
   display: block;
   font-weight: 650;
@@ -624,6 +642,10 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  cursor: pointer;
+}
+.cal-mo__cell.is-selected {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 .cal-mo__cell.is-out {
   opacity: 0.42;
@@ -652,8 +674,88 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.cal-mo__pill--holiday {
+  background: color-mix(in srgb, var(--green) 20%, var(--fill));
+  border-left: 2.5px solid var(--green);
+  font-weight: 600;
+}
 .cal-mo__pill:hover {
   background: var(--fill-2);
+}
+.cal-mo__dot--holiday {
+  background: var(--green);
+}
+
+/* Festivals & Holidays schedule cards */
+.cal-hol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--gap);
+}
+.cal-hol__list {
+  display: grid;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.cal-hol__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--fill);
+  text-align: left;
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.cal-hol__item:hover {
+  background: var(--fill-2);
+  transform: translateY(-1px);
+}
+.cal-hol__badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--green) 18%, var(--glass-solid));
+  border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1.05;
+}
+.cal-hol__badge small {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green);
+}
+.cal-hol__badge b {
+  font: 700 15px/1.1 var(--font-display);
+}
+.cal-hol__info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.cal-hol__title {
+  font-weight: 650;
+  font-size: 14.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-hol__date {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.cal-hol__tag {
+  flex: none;
+  white-space: nowrap;
 }
 
 /* ================= PROJECTS VIEW ================= */

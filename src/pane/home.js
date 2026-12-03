@@ -64,7 +64,7 @@ function renderRingsCard() {
   const dueCount = Math.max(4, dueToday(Q.me).length + doneToday);
   const focusMins = focusInRange(t0, t0 + DAY_MS, Q.me);
   const focusGoal = 90;
-  const evs = eventsOnDay(t0).filter((e) => e.attendees.includes(Q.me));
+  const evs = eventsOnDay(t0).filter((e) => e.kind !== 'holiday' && e.attendees.includes(Q.me));
   const now = Date.now();
   const doneEvs = evs.filter((e) => e.end <= now).length;
   const totalEvs = Math.max(1, evs.length);
@@ -130,26 +130,39 @@ function renderScheduleBody() {
   const now = Date.now();
   const evs = eventsOnDay(t0);
   if (!evs.length) {
-    return emptyState('No events today', 'Enjoy an uninterrupted day of maker time.', 'calendar');
+    const nextHol = Q.events
+      .filter((e) => e.kind === 'holiday' && e.start >= t0)
+      .sort((a, b) => a.start - b.start)[0];
+    const nextHolHtml = nextHol
+      ? `<ul class="next__rest" style="margin-top:8px"><li>
+          <button type="button" data-open-ev="${nextHol.id}">
+            <span class="next__bar next__bar--holiday"></span>
+            <span class="next__time">${esc(new Date(nextHol.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))}</span>
+            <span class="next__name">🎉 ${esc(nextHol.title)}</span>
+          </button>
+        </li></ul>`
+      : '';
+    return emptyState('No events today', 'Your schedule is clear — add your tasks anytime.', 'calendar') + nextHolHtml;
   }
   const upcoming = evs.filter((e) => e.end >= now);
   const hero = upcoming[0] || evs[evs.length - 1];
   const rest = evs.filter((e) => e.id !== hero.id).slice(0, 4);
+  const isHeroHol = hero.kind === 'holiday';
 
   return `
     <button type="button" class="next-hero" data-open-ev="${hero.id}">
       <div class="next-hero__info">
-        <span class="next-hero__time">${esc(fmtTimeRange(hero.start, hero.end))}</span>
-        <span class="next-hero__title">${esc(hero.title)}</span>
-        <span class="next-hero__sub">${esc(hero.place || 'Workspace')} · ${hero.attendees.length} attending</span>
+        <span class="next-hero__time">${esc(isHeroHol ? 'All day · Festival & Holiday' : fmtTimeRange(hero.start, hero.end))}</span>
+        <span class="next-hero__title">${isHeroHol ? '🎉 ' : ''}${esc(hero.title)}</span>
+        <span class="next-hero__sub">${esc(hero.place || 'Workspace')}${isHeroHol ? '' : ` · ${hero.attendees.length} attending`}</span>
       </div>
       <span class="lead">${icon(hero.place === 'Video call' ? 'video' : 'calendar')}</span>
     </button>
     ${rest.length ? `<ul class="next__rest">${rest.map((e) => `<li>
       <button type="button" data-open-ev="${e.id}">
         <span class="next__bar next__bar--${e.kind}"></span>
-        <span class="next__time">${esc(fmtTime(e.start))}</span>
-        <span class="next__name">${esc(e.title)}</span>
+        <span class="next__time">${esc(e.kind === 'holiday' ? 'All day' : fmtTime(e.start))}</span>
+        <span class="next__name">${e.kind === 'holiday' ? '🎉 ' : ''}${esc(e.title)}</span>
       </button>
     </li>`).join('')}</ul>` : ''}
   `;
@@ -229,7 +242,7 @@ function buildMarkup() {
   const openMine = openTasks(Q.me).length;
   const lateMine = overdueTasks(Q.me).length;
   const focusToday = focusInRange(t0, t0 + DAY_MS, Q.me);
-  const evCount = eventsOnDay(t0).filter((e) => e.attendees.includes(Q.me)).length;
+  const evCount = eventsOnDay(t0).filter((e) => e.kind !== 'holiday' && e.attendees.includes(Q.me)).length;
 
   const dateLine = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
